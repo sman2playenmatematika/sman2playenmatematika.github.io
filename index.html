@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dokumen HTML - SMA Negeri 2 Playen</title>
+    <style>
+        /* Reset dasar */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        /* Styling dari user */
+        body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+h1 {
+    color: #1a5f7a;
+}
+    </style>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul Interaktif: Perbandingan Trigonometri</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #3498db;
+            --joyful: #e67e22;
+            --mindful: #27ae60;
+            --bg: #f4f7f6;
+            --text: #333;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 250px;
+            background-color: var(--primary);
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100%;
+            overflow-y: auto;
+            transition: 0.3s;
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar-header h2 {
+            margin: 0;
+            font-size: 1.2rem;
+        }
+
+        .sidebar-header p {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            margin-top: 5px;
+        }
+
+        .nav-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-links li {
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .nav-links button {
+            width: 100%;
+            padding: 15px 20px;
+            background: none;
+            border: none;
+            color: var(--white);
+            text-align: left;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links button:hover, .nav-links button.active {
+            background-color: var(--accent);
+            padding-left: 25px;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 250px;
+            padding: 30px;
+            max-width: 1200px;
+        }
+
+        section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 { color: var(--primary); border-bottom: 3px solid var(--accent); display: inline-block; padding-bottom: 5px; }
+        h2 { color: var(--primary); margin-top: 30px; }
+        h3 { color: var(--accent); }
+
+        /* Card Styles */
+        .card {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        .card-header {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            color: white;
+            font-weight: bold;
+        }
+        .tag-mindful { background: var(--mindful); }
+        .tag-joyful { background: var(--joyful); }
+        .tag-meaning { background: var(--accent); }
+
+        /* Accordion for RPP Original Text */
+        .accordion {
+            background-color: #eee;
+            color: #444;
+            cursor: pointer;
+            padding: 10px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 0.9rem;
+            transition: 0.4s;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .accordion:hover { background-color: #ccc; }
+        .accordion:after { content: '\002B'; float: right; font-weight: bold; }
+        .active-acc:after { content: "\2212"; }
+
+        .panel {
+            padding: 0 18px;
+            background-color: white;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.2s ease-out;
+            border-left: 3px solid #ccc;
+            margin-bottom: 10px;
+        }
+
+        /* Interactive Widgets */
+        .widget-box {
+            border: 2px dashed var(--accent);
+            padding: 20px;
+            background: #f0f8ff;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .btn-action {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-action:hover { background: #2980b9; }
+
+        /* Breathing Modal */
+        #breathingModal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(44, 62, 80, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            flex-direction: column;
+            color: white;
+            text-align: center;
+        }
+        
+        .circle-breath {
+            width: 100px;
+            height: 100px;
+            background: var(--mindful);
+            border-radius: 50%;
+            margin: 20px;
+            animation: breath 8s infinite ease-in-out;
+        }
+
+        @keyframes breath {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(2.5); opacity: 1; }
+        }
+
+        .hidden { display: none !important; }
+
+        /* Quadran Tool */
+        .quadrant-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            width: 300px;
+            height: 300px;
+            margin: 20px auto;
+            gap: 2px;
+            background: #333;
+        }
+        .quad-box {
+            background: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .quad-box:hover { background: #e0f7fa; }
+        .quad-box.active-quad { background: var(--accent); color: white; }
+
+        /* Tables */
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: var(--primary); color: white; }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .sidebar { width: 100%; height: auto; position: relative; }
+            .main-content { margin-left: 0; }
+        }
+    </style>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h2>Modul Matematika</h2>
+            <p>SMA NEGERI 2 PLAYEN [cite: 3]</p>
+            <p><small>Oleh: Ahmad Nafi'i Khalim, M.Pd</small></p>
+        </div>
+        <ul class="nav-links">
+            <li><button class="nav-btn active" data-target="home">🏠 Beranda & Identitas</button></li>
+            <li><button class="nav-btn" data-target="p1">📐 P1: Segitiga Siku-Siku</button></li>
+            <li><button class="nav-btn" data-target="p2">⭐ P2: Sudut Istimewa</button></li>
+            <li><button class="nav-btn" data-target="p3">🔄 P3: Kuadran</button></li>
+            <li><button class="nav-btn" data-target="p4">🌍 P4: Proyek Nyata</button></li>
+            <li><button class="nav-btn" data-target="asesmen">📝 Asesmen</button></li>
+        </ul>
+    </nav>
+
+    <div id="breathingModal">
+        <h2>Mindfulness Check-in</h2>
+        <p>Mari tenangkan pikiran sebelum belajar. </p>
+        <div class="circle-breath"></div>
+        <p id="breathText">Tarik napas...</p>
+        <button class="btn-action" onclick="closeBreathing()" style="margin-top:20px; background:transparent; border:1px solid white;">Mulai Belajar</button>
+    </div>
+
+    <main class="main-content">
+
+        <section id="home" class="active">
+            <h1>Selamat Datang</h1>
+            <div class="card">
+                <div class="card-header">Identitas Modul [cite: 3]</div>
+                <table>
+                    <tr><td><strong>Mata Pelajaran</strong></td><td>Matematika (Fase E)</td></tr>
+                    <tr><td><strong>Topik</strong></td><td>Perbandingan Trigonometri</td></tr>
+                    <tr><td><strong>Alokasi Waktu</strong></td><td>8 JP (4 Pertemuan)</td></tr>
+                    <tr><td><strong>Tahun</strong></td><td>2025/2026</td></tr>
+                </table>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <span class="tag tag-meaning">Meaningful</span> Profil Pelajar Pancasila [cite: 16-19]
+                </div>
+                <ul>
+                    <li><strong>Penalaran Kritis:</strong> Menganalisis masalah trigonometri.</li>
+                    <li><strong>Kreativitas:</strong> Menemukan pendekatan penyelesaian.</li>
+                    <li><strong>Kolaborasi:</strong> Bekerja sama dalam tim.</li>
+                    <li><strong>Kemandirian:</strong> Inisiatif mencari informasi.</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">Capaian Pembelajaran (CP) [cite: 23]</div>
+                <p>Di akhir fase E, peserta didik dapat menerapkan konsep perbandingan trigonometri pada segitiga siku-siku, serta menentukan nilai perbandingan trigonometri sudut istimewa dan sudut di berbagai kuadran.</p>
+            </div>
+        </section>
+
+        <section id="p1">
+            <h1>Pertemuan 1: Dasar Trigonometri</h1>
+            <p class="tag tag-mindful">2 Jam Pelajaran</p>
+
+            <div class="card">
+                <h3>🎯 Tujuan Pembelajaran [cite: 31]</h3>
+                <p>Mendefinisikan sinus, kosinus, dan tangen sebagai perbandingan sisi-sisi pada segitiga siku-siku.</p>
+            </div>
+
+            <div class="widget-box">
+                <div class="card-header"><span class="tag tag-joyful">Aktivitas Pemantik</span> Konsep Zoom In/Out</div>
+                <p>Bayangkan layar HP Anda. Jika Anda men-zoom foto segitiga, ukurannya berubah, tapi <strong>bentuknya tetap</strong>. Inilah inti trigonometri: Rasio (perbandingan) yang tetap!</p>
+                <div style="text-align:center;">
+                    <svg width="200" height="150" viewBox="0 0 200 150">
+                        <polygon points="20,130 180,130 180,50" style="fill:none;stroke:black;stroke-width:2" />
+                        <text x="90" y="145">Samping</text>
+                        <text x="190" y="90">Depan</text>
+                        <text x="80" y="80">Miring</text>
+                        <path d="M 50 130 A 30 30 0 0 1 45 110" stroke="red" fill="transparent"/>
+                        <text x="60" y="125" fill="red">θ</text>
+                    </svg>
+                </div>
+                <p><strong>Rumus Demi-Sami-Desa:</strong></p>
+                <ul>
+                    <li>$$ \sin \theta = \frac{\text{Depan}}{\text{Miring}} $$</li>
+                    <li>$$ \cos \theta = \frac{\text{Samping}}{\text{Miring}} $$</li>
+                    <li>$$ \tan \theta = \frac{\text{Depan}}{\text{Samping}} $$</li>
+                </ul>
+            </div>
+
+            <button class="accordion">Buka Rincian RPP Asli (Pertemuan 1) [cite: 80-93]</button>
+            <div class="panel">
+                <ul>
+                    <li><strong>Kegiatan:</strong> Eksplorasi benda sekitar (penggaris, meja).</li>
+                    <li><strong>Diskusi:</strong> Menemukan hubungan perbandingan sisi.</li>
+                    <li><strong>Refleksi:</strong> "Apa pola tertentu dari perbandingan sisi-sisi ini?"</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="p2">
+            <h1>Pertemuan 2: Sudut Istimewa</h1>
+            
+            <div class="card">
+                <h3>🎯 Tujuan Pembelajaran [cite: 34]</h3>
+                <p>Menentukan nilai perbandingan trigonometri untuk sudut istimewa ($0^{\circ}, 30^{\circ}, 45^{\circ}, 60^{\circ}, 90^{\circ}$).</p>
+            </div>
+
+            <div class="widget-box">
+                <div class="card-header"><span class="tag tag-joyful">Joyful Learning</span> Metode Jari Sakti</div>
+                <p>Gunakan tangan kiri Anda. Kelingking = $0^{\circ}$, Jempol = $90^{\circ}$.</p>
+                <p><strong>Rumus:</strong> $$ \frac{1}{2} \sqrt{n} $$ (di mana n adalah nomor jari 0-4).</p>
+                <hr>
+                <p><strong>Cek Pemahaman Anda:</strong></p>
+                <label>Pilih Sudut: </label>
+                <select id="angleSelector" onchange="showAngleVal()">
+                    <option value="">--Pilih--</option>
+                    <option value="0">0 Derajat</option>
+                    <option value="30">30 Derajat</option>
+                    <option value="45">45 Derajat</option>
+                    <option value="60">60 Derajat</option>
+                    <option value="90">90 Derajat</option>
+                </select>
+                <div id="angleResult" style="margin-top:10px; font-weight:bold; color:var(--accent);"></div>
+            </div>
+
+            <button class="accordion">Buka Rincian RPP Asli (Pertemuan 2) [cite: 94-106]</button>
+            <div class="panel">
+                <ul>
+                    <li><strong>Praktikum:</strong> Membuat segitiga siku-siku dengan kertas origami (30, 45, 60 derajat). [cite: 97]</li>
+                    <li><strong>Aplikasi:</strong> Menghitung tinggi layang-layang. [cite: 103]</li>
+                    <li><strong>Refleksi:</strong> Kuis Kahoot/Mentimeter. [cite: 105]</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="p3">
+            <h1>Pertemuan 3: Berbagai Kuadran</h1>
+
+            <div class="card">
+                <h3>🎯 Tujuan Pembelajaran [cite: 36]</h3>
+                <p>Menentukan nilai perbandingan di Kuadran I, II, III, IV.</p>
+            </div>
+
+            <div class="widget-box">
+                <div class="card-header"><span class="tag tag-meaning">Visualisasi</span> Analogi "Bianglala" (Ferris Wheel)</div>
+                <p>Klik pada kuadran untuk melihat tandanya. Ingat "ASTC" (All, Sin, Tan, Cos) [cite: 37]</p>
+                
+                <div class="quadrant-container">
+                    <div class="quad-box" onclick="showQuad(2)">
+                        <strong>Kuadran II</strong>
+                        <small>(90-180°)</small>
+                    </div>
+                    <div class="quad-box" onclick="showQuad(1)">
+                        <strong>Kuadran I</strong>
+                        <small>(0-90°)</small>
+                    </div>
+                    <div class="quad-box" onclick="showQuad(3)">
+                        <strong>Kuadran III</strong>
+                        <small>(180-270°)</small>
+                    </div>
+                    <div class="quad-box" onclick="showQuad(4)">
+                        <strong>Kuadran IV</strong>
+                        <small>(270-360°)</small>
+                    </div>
+                </div>
+                <div id="quadInfo" style="text-align:center; padding:10px; font-weight:bold; background:white; border-radius:5px;">
+                    Klik kuadran di atas...
+                </div>
+            </div>
+
+            <button class="accordion">Buka Rincian RPP Asli (Pertemuan 3) [cite: 107-118]</button>
+            <div class="panel">
+                <ul>
+                    <li><strong>Eksplorasi:</strong> Menggunakan GeoGebra. [cite: 110]</li>
+                    <li><strong>Analisis:</strong> Menyimpulkan tanda positif/negatif. [cite: 111]</li>
+                    <li><strong>Refleksi:</strong> Membuat Mind Map. [cite: 117]</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="p4">
+            <h1>Pertemuan 4: Proyek Nyata</h1>
+
+            <div class="card">
+                <h3>🎯 Tujuan Pembelajaran [cite: 39]</h3>
+                <p>Mengaplikasikan konsep trigonometri untuk menyelesaikan masalah kontekstual.</p>
+            </div>
+
+            <div class="widget-box">
+                <div class="card-header"><span class="tag tag-meaning">Civic Project</span> Aksesibilitas: Tanjakan Kursi Roda</div>
+                <p>Selain mengukur tiang bendera[cite: 43], mari kita cek apakah sekolah kita ramah difabel. Standar aman kemiringan tanjakan kursi roda adalah maksimal <strong>6-10 derajat</strong>.</p>
+                
+                <div style="background:white; padding:15px; border-radius:5px;">
+                    <label>Tinggi Lantai (cm): <input type="number" id="rampHeight" placeholder="Cth: 50"></label><br><br>
+                    <label>Panjang Alas Tanjakan (cm): <input type="number" id="rampBase" placeholder="Cth: 500"></label><br><br>
+                    <button class="btn-action" onclick="calcRamp()">Cek Keamanan</button>
+                    <p id="rampResult"></p>
+                </div>
+            </div>
+
+            <button class="accordion">Buka Rincian RPP Asli (Pertemuan 4) [cite: 119-133]</button>
+            <div class="panel">
+                <ul>
+                    <li><strong>Proyek:</strong> Mengukur tinggi objek (Tiang Bendera/Gedung). [cite: 125]</li>
+                    <li><strong>Alat:</strong> Busur derajat, meteran, benang (Klinometer sederhana). [cite: 126]</li>
+                    <li><strong>Presentasi:</strong> Menjelaskan metode dan hasil. [cite: 131]</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="asesmen">
+            <h1>Asesmen Pembelajaran</h1>
+            <p>[cite: 144]</p>
+
+            <div class="card">
+                <h3>Asesmen Awal [cite: 148]</h3>
+                <p>Jawablah pertanyaan berikut untuk mengecek pemahaman dasar.</p>
+                <div class="widget-box">
+                    <p>1. Jika segitiga siku-siku memiliki sisi 3 cm dan 4 cm, sisi miringnya adalah...</p>
+                    <input type="radio" name="q1" value="5"> 5 cm<br>
+                    <input type="radio" name="q1" value="7"> 7 cm<br>
+                    <button class="btn-action" onclick="checkQ1()" style="margin-top:10px; padding:5px 10px; font-size:0.8rem;">Cek Jawaban</button>
+                    <p id="ans1"></p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Asesmen Akhir (Tes Tertulis) [cite: 171]</h3>
+                <ol>
+                    <li>Kapal berlayar 100km Timur, 75km Utara. Jarak terpendek? [cite: 172]</li>
+                    <li>Jika $\cos \alpha = \frac{5}{13}$, tentukan $\sin \alpha$. [cite: 174]</li>
+                    <li>Menara tinggi 30m, sudut depresi $30^{\circ}$. Jarak kapal? [cite: 175]</li>
+                </ol>
+            </div>
+            
+            <div class="widget-box">
+                <h3>Refleksi Diri (Mindful Learning) [cite: 133]</h3>
+                <textarea style="width:100%; height:100px;" placeholder="Tuliskan apa yang Anda rasakan setelah mempelajari materi ini..."></textarea>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // NAVIGATION LOGIC
+        const navBtns = document.querySelectorAll('.nav-btn');
+        const sections = document.querySelectorAll('section');
+
+        navBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from buttons
+                navBtns.forEach(b => b.classList.remove('active'));
+                // Add active to clicked
+                btn.classList.add('active');
+                
+                // Hide all sections
+                sections.forEach(s => s.classList.remove('active'));
+                // Show target section
+                const targetId = btn.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+
+        // ACCORDION LOGIC
+        const acc = document.getElementsByClassName("accordion");
+        for (let i = 0; i < acc.length; i++) {
+            acc[i].addEventListener("click", function() {
+                this.classList.toggle("active-acc");
+                var panel = this.nextElementSibling;
+                if (panel.style.maxHeight) {
+                    panel.style.maxHeight = null;
+                } else {
+                    panel.style.maxHeight = panel.scrollHeight + "px";
+                }
+            });
+        }
+
+        // BREATHING MODAL LOGIC
+        function closeBreathing() {
+            document.getElementById('breathingModal').classList.add('hidden');
+        }
+        
+        // Simple breathing text animation logic
+        const breathText = document.getElementById('breathText');
+        setInterval(() => {
+            setTimeout(() => { breathText.innerText = "Tahan..." }, 3000);
+            setTimeout(() => { breathText.innerText = "Hembuskan..." }, 5000);
+            setTimeout(() => { breathText.innerText = "Tarik napas..." }, 8000);
+        }, 8000);
+
+        // FEATURE P2: Jari Sakti
+        function showAngleVal() {
+            const val = document.getElementById('angleSelector').value;
+            const res = document.getElementById('angleResult');
+            if(val === "") { res.innerHTML = ""; return; }
+            
+            let sinVal = Math.sin(val * Math.PI / 180).toFixed(3);
+            if(val == 30) sinVal = "1/2";
+            if(val == 90) sinVal = "1";
+            if(val == 0) sinVal = "0";
+            
+            res.innerHTML = `Sin ${val}° = ${sinVal}`;
+        }
+
+        // FEATURE P3: Quadrant
+        function showQuad(q) {
+            // Reset colors
+            document.querySelectorAll('.quad-box').forEach(b => b.classList.remove('active-quad'));
+            // Highlight text
+            const info = document.getElementById('quadInfo');
+            if (q === 1) {
+                info.innerHTML = "<strong>Kuadran I:</strong> Semua Positif (ALL)";
+                document.querySelectorAll('.quad-box')[1].classList.add('active-quad');
+            } else if (q === 2) {
+                info.innerHTML = "<strong>Kuadran II:</strong> Hanya SIN Positif";
+                document.querySelectorAll('.quad-box')[0].classList.add('active-quad');
+            } else if (q === 3) {
+                info.innerHTML = "<strong>Kuadran III:</strong> Hanya TAN Positif";
+                document.querySelectorAll('.quad-box')[2].classList.add('active-quad');
+            } else if (q === 4) {
+                info.innerHTML = "<strong>Kuadran IV:</strong> Hanya COS Positif";
+                document.querySelectorAll('.quad-box')[3].classList.add('active-quad');
+            }
+        }
+
+        // FEATURE P4: Ramp Calculator
+        function calcRamp() {
+            const h = parseFloat(document.getElementById('rampHeight').value);
+            const b = parseFloat(document.getElementById('rampBase').value);
+            const res = document.getElementById('rampResult');
+            
+            if (!h || !b) {
+                res.innerHTML = "Mohon isi kedua angka.";
+                return;
+            }
+
+            // tan theta = h / b
+            const thetaRad = Math.atan(h / b);
+            const thetaDeg = thetaRad * (180 / Math.PI);
+
+            let safeMsg = "";
+            let color = "";
+
+            if (thetaDeg <= 10) {
+                safeMsg = "✅ AMAN. Tanjakan ramah kursi roda.";
+                color = "green";
+            } else {
+                safeMsg = "⚠️ BERBAHAYA. Terlalu curam untuk kursi roda.";
+                color = "red";
+            }
+
+            res.innerHTML = `Sudut Kemiringan: <strong>${thetaDeg.toFixed(1)}°</strong><br><span style="color:${color}">${safeMsg}</span>`;
+        }
+
+        // ASSESMENT CHECK
+        function checkQ1() {
+            const radios = document.getElementsByName('q1');
+            let val;
+            for(let i = 0; i < radios.length; i++){
+                if(radios[i].checked){
+                    val = radios[i].value;
+                }
+            }
+            const ans = document.getElementById('ans1');
+            if(val === "5") {
+                ans.innerHTML = "✅ Benar! (Pythagoras 3-4-5)";
+                ans.style.color = "green";
+            } else {
+                ans.innerHTML = "❌ Coba lagi. Gunakan a² + b² = c²";
+                ans.style.color = "red";
+            }
+        }
+    </script>
+</body>
+</html>
+    
+    <script>
+        console.log('Media Pembelajaran Interaktif');
+    </script>
+</body>
+</html>
